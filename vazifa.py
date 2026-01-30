@@ -25,7 +25,7 @@ class MathExam(Exam):
         super().__init__(student_name, exam_date)
         self.correct_answers=correct_answers
         self.total_questions=total_questions
-        percent=(correct_answers / total_questions) * 100
+        percent=(correct_answers/total_questions) * 100
         self.set_score(percent)
     def calculate_grade(self):
         s=self.get_score()
@@ -34,3 +34,15 @@ class MathExam(Exam):
         if s>=70:return "C"
         if s>=60:return "D"
         return "F"
+class PhysicsExam(Exam):
+    def __init__(self, student_name, exam_date, lab_score, theory_score):
+        super().__init__(student_name, exam_date)
+        self.lab_score=lab_score
+        self.theory_score=theory_score
+        self.set_score(lab_score+theory_score)
+    def calculate_grade(self):
+        s=self.get_score()
+        if s>=90: return 5
+        if s>=75: return 4
+        if s>=60: return 3
+        return 2
