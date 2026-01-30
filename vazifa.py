@@ -34,6 +34,7 @@ class MathExam(Exam):
         if s>=70:return "C"
         if s>=60:return "D"
         return "F"
+
 class PhysicsExam(Exam):
     def __init__(self, student_name, exam_date, lab_score, theory_score):
         super().__init__(student_name, exam_date)
@@ -46,3 +47,15 @@ class PhysicsExam(Exam):
         if s>=75: return 4
         if s>=60: return 3
         return 2
+
+class EnglishExam(Exam):
+    def __init__(self, student_name, exam_date, reading, writing, speaking, listening):
+        super().__init__(student_name, exam_date)
+        avg = (reading+writing+speaking+listening)/4
+        self.set_score(avg)
+    def calculate_grade(self):
+        s=self.get_score()
+        if s>=85: return "A"
+        if s>=70: return "B"
+        if s>=55: return "C"
+        return "F"
