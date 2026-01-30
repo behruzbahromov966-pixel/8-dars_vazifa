@@ -20,4 +20,17 @@ class Exam(ABC):
     def calculate_grade(self):
         pass
 
-class 
+class MathExam(Exam):
+    def __init__(self, student_name, exam_date, correct_answers, total_questions):
+        super().__init__(student_name, exam_date)
+        self.correct_answers=correct_answers
+        self.total_questions=total_questions
+        percent=(correct_answers / total_questions) * 100
+        self.set_score(percent)
+    def calculate_grade(self):
+        s=self.get_score()
+        if s>=90:return "A"
+        if s>=80:return "B"
+        if s>=70:return "C"
+        if s>=60:return "D"
+        return "F"
